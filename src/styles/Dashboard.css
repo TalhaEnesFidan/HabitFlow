@@ -1,0 +1,460 @@
+/* ===== Dashboard Styles ===== */
+
+.dashboard-page {
+    animation: fadeIn var(--transition-normal);
+}
+
+/* Date Navigation */
+.date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
+.date-nav-center {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.date-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.date-nav-btn:hover {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.date-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.date-display {
+    text-align: center;
+}
+
+.date-display-day {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+}
+
+.date-display-full {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.today-badge {
+    background: var(--primary);
+    color: white;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-semibold);
+}
+
+/* Daily Progress */
+.daily-progress {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+}
+
+.daily-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.daily-progress-title {
+    font-weight: var(--font-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.daily-progress-percent {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-extrabold);
+    color: var(--primary);
+}
+
+.daily-progress-bar {
+    height: 12px;
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.daily-progress-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+}
+
+.daily-progress-bar-fill.complete {
+    background: linear-gradient(90deg, var(--success), #34D399);
+}
+
+.daily-progress-stats {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-3);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.daily-progress-stats span {
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+}
+
+/* Category Filter */
+.category-filter {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+}
+
+.category-filter::-webkit-scrollbar {
+    height: 0;
+}
+
+.category-filter-btn {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+    color: var(--text-secondary);
+}
+
+.category-filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.category-filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Habit Cards */
+.habits-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.habit-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.habit-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.habit-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.habit-card.completed {
+    border-color: var(--success);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.03), var(--bg-card));
+}
+
+.habit-card.not-completed-past {
+    border-color: var(--danger);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.03), var(--bg-card));
+}
+
+.habit-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    transition: all var(--transition-normal);
+}
+
+.habit-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.habit-card-name {
+    font-weight: var(--font-semibold);
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.habit-card-desc {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+.habit-card-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-semibold);
+    color: var(--secondary);
+    margin-top: var(--space-1);
+}
+
+.habit-card-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+}
+
+/* Progress Controls */
+.progress-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.progress-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.progress-btn:hover {
+    background: var(--primary-bg);
+    color: var(--primary);
+}
+
+.progress-value {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    min-width: 60px;
+    text-align: center;
+}
+
+/* Complete Button */
+.complete-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-full);
+    background: var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all var(--transition-normal);
+    border: 2px solid var(--border);
+}
+
+.complete-btn:hover {
+    border-color: var(--success);
+    background: var(--success-light);
+    transform: scale(1.1);
+}
+
+.complete-btn.done {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+    animation: celebrate 0.4s ease;
+}
+
+.complete-btn.failed {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--space-16) var(--space-8);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-4);
+}
+
+.empty-state h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-bold);
+    margin-bottom: var(--space-2);
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+}
+
+/* Motivational Message */
+.motivation-msg {
+    text-align: center;
+    padding: var(--space-4);
+    background: linear-gradient(135deg, var(--success-light), var(--primary-bg));
+    border-radius: var(--radius-xl);
+    margin-top: var(--space-6);
+    font-weight: var(--font-semibold);
+    color: var(--success-dark);
+    animation: fadeIn var(--transition-normal);
+}
+
+/* Delete Button */
+.habit-delete-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+    opacity: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.habit-card:hover .habit-delete-btn {
+    opacity: 0.5;
+}
+
+.habit-delete-btn:hover {
+    opacity: 1 !important;
+    background: var(--danger-light);
+    transform: scale(1.15);
+}
+
+/* Delete Confirmation Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    max-width: 420px;
+    width: 90%;
+    box-shadow: var(--shadow-xl);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-content h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.btn-secondary {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--border-light);
+    color: var(--text-secondary);
+    font-weight: var(--font-semibold);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+}
+
+.btn-danger {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--danger);
+    color: white;
+    font-weight: var(--font-semibold);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-danger:hover {
+    background: #DC2626;
+    transform: translateY(-1px);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
